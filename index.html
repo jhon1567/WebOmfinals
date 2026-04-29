@@ -1,0 +1,737 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vanguard & Bloom | Body Essentials</title>
+  <style>
+    :root {
+      --ivory: #f8f4ee;
+      --linen: #efe6da;
+      --mist: #dce9df;
+      --sage: #9bb29b;
+      --moss: #5d765f;
+      --forest: #334639;
+      --clay: #d9b7aa;
+      --text: #283129;
+      --muted: #667064;
+      --card: rgba(255, 255, 255, 0.82);
+      --border: rgba(93, 118, 95, 0.14);
+      --shadow: 0 18px 45px rgba(57, 73, 58, 0.12);
+      --radius: 28px;
+      --ease: 220ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(217, 183, 170, 0.38), transparent 28%),
+        radial-gradient(circle at top right, rgba(220, 233, 223, 0.55), transparent 32%),
+        linear-gradient(180deg, #fdfaf7 0%, #f8f3ed 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    .container {
+      width: min(1140px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      background: rgba(248, 244, 238, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--sage), var(--forest));
+      color: #fff;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-copy h1 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-copy p {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: color var(--ease);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.35rem;
+      width: 100%;
+      height: 2px;
+      background: var(--moss);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--forest);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--ease), background var(--ease), border-color var(--ease), color var(--ease), filter var(--ease);
+    }
+
+    .button-primary {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .button-primary:hover {
+      transform: translateY(-2px);
+      background: #27362c;
+    }
+
+    .button-secondary {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--forest);
+      border-color: var(--border);
+    }
+
+    .button-secondary:hover {
+      transform: translateY(-2px);
+      background: #fff;
+    }
+
+    .hero {
+      padding: 4.5rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      color: var(--forest);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .hero h2 {
+      margin: 1rem 0;
+      font-size: clamp(2.7rem, 5vw, 4.8rem);
+      line-height: 1.01;
+      letter-spacing: -0.04em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 1.04rem;
+      max-width: 42rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      min-height: 540px;
+      box-shadow: var(--shadow);
+      background: #eadfd3;
+    }
+
+    .hero-card img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      left: 1.3rem;
+      right: 1.3rem;
+      bottom: 1.3rem;
+      padding: 1.2rem;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-overlay strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--moss);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .hero-overlay span {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .products {
+      padding: 2rem 0 4rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .section-head h3,
+    .contact-copy h3 {
+      margin: 0.2rem 0 0;
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+    }
+
+    .section-head p,
+    .contact-copy p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 35rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(18px);
+      animation: rise 700ms ease forwards;
+      transition: transform var(--ease), box-shadow var(--ease);
+    }
+
+    .product-card:nth-child(2) { animation-delay: 80ms; }
+    .product-card:nth-child(3) { animation-delay: 160ms; }
+    .product-card:nth-child(4) { animation-delay: 240ms; }
+    .product-card:nth-child(5) { animation-delay: 320ms; }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 48px rgba(57, 73, 58, 0.16);
+    }
+
+    .product-image-wrap {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.5;
+    }
+
+    .product-image-wrap img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 500ms ease;
+    }
+
+    .product-card:hover .product-image-wrap img {
+      transform: scale(1.06);
+    }
+
+    .badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 8px 20px rgba(40, 49, 41, 0.08);
+      color: var(--forest);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .product-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 1.25rem;
+    }
+
+    .product-content h4 {
+      margin: 0;
+      font-size: 1.16rem;
+    }
+
+    .product-type {
+      margin: 0.35rem 0 0;
+      color: var(--moss);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .product-content p {
+      margin: 0.8rem 0 1rem;
+      color: var(--muted);
+      line-height: 1.75;
+      min-height: 4.6rem;
+    }
+
+    .promo-note {
+      margin: 0 0 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 18px;
+      background: rgba(220, 233, 223, 0.5);
+      color: var(--forest);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-top: auto;
+    }
+
+    .old-price {
+      color: #a4948a;
+      text-decoration: line-through;
+      font-size: 0.95rem;
+    }
+
+    .new-price {
+      color: var(--forest);
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .add-to-cart {
+      margin-top: 1rem;
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--sage), var(--forest));
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform var(--ease), filter var(--ease);
+    }
+
+    .add-to-cart:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.96);
+    }
+
+    .contact {
+      padding: 0 0 4.5rem;
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 1.6rem;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .footer {
+      padding: 1.5rem 0 2.5rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.2rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 40;
+      min-width: 260px;
+      max-width: calc(100% - 2rem);
+      padding: 1rem 1.1rem;
+      border-radius: 18px;
+      background: rgba(51, 70, 57, 0.96);
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(40, 49, 41, 0.24);
+      transform: translateY(140%);
+      opacity: 0;
+      transition: transform 300ms ease, opacity 300ms ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @keyframes rise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        width: 100%;
+        order: 3;
+        justify-content: center;
+        padding-top: 0.3rem;
+      }
+
+      .hero {
+        padding-top: 2.6rem;
+      }
+
+      .hero-card {
+        min-height: 380px;
+      }
+
+      .section-head,
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home">
+        <div class="brand-mark">VB</div>
+        <div class="brand-copy">
+          <h1>Vanguard &amp; Bloom</h1>
+          <p>Modern body essentials inspired by local rituals</p>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="button button-primary" href="#products">Shop Essentials</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Clean formulas. Local attitude. Everyday self-care.</span>
+          <h2>Premium-feel body care built for heat, hustle, and recovery.</h2>
+          <p>
+            Discover a polished lineup of skincare and personal care essentials designed for modern Filipino
+            routines. From cooling anti-bacterial soap to glow-boosting serum, each product balances wellness,
+            practicality, and a calm spa-like visual experience.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#products">Browse the Lineup</a>
+            <a class="button button-secondary" href="#contact">Get in Touch</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1607006344380-b6775a0824ce?auto=format&fit=crop&w=1200&q=80" alt="Vanguard Frost anti-bacterial cooling soap featured image">
+          <div class="hero-overlay">
+            <strong>Featured Product</strong>
+            <span>Vanguard Frost delivers anti-bacterial protection with an icy menthol finish built for hot days.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Product Collection</span>
+            <h3>Five standout essentials with promos people will remember</h3>
+          </div>
+          <p>
+            Each card pairs your custom product concept with imagery, pricing, and a campaign angle that feels
+            local, premium, and easy to market online.
+          </p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="vanguard.png" alt="Vanguard Frost anti-bacterial cooling soap">
+              <span class="badge">Heatwave Refund</span>
+            </div>
+            <div class="product-content">
+              <h4>Vanguard Frost</h4>
+              <div class="product-type">Anti-Bacterial Cooling Soap</div>
+              <p>A high-performance protective bar with an icy menthol finish for fresh, confident post-commute recovery.</p>
+              <div class="promo-note">If the local temperature hits 40&deg;C, everyone who bought Vanguard Frost that week gets a 20% cashback voucher for the next purchase.</div>
+              <div class="price-row">
+                <span class="old-price">&#8369;185</span>
+                <span class="new-price">&#8369;155</span>
+              </div>
+              <button class="add-to-cart" data-product="Vanguard Frost">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80" alt="Espresso Grit coffee body scrub">
+              <span class="badge">Coffee Exchange</span>
+            </div>
+            <div class="product-content">
+              <h4>Espresso Grit</h4>
+              <div class="product-type">Coffee Body Scrub</div>
+              <p>A rugged exfoliating scrub crafted from repurposed local coffee grounds for smoother, energized skin.</p>
+              <div class="promo-note">Bring a receipt from any local coffee shop, or upload it on the site, and claim a free Mini Grit travel pack at the booth.</div>
+              <div class="price-row">
+                <span class="old-price">&#8369;445</span>
+                <span class="new-price">&#8369;395</span>
+              </div>
+              <button class="add-to-cart" data-product="Espresso Grit">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=900&q=80" alt="Zenith Bloom sampaguita recovery lotion">
+              <span class="badge">Midnight Flash Sale</span>
+            </div>
+            <div class="product-content">
+              <h4>Zenith Bloom</h4>
+              <div class="product-type">Sampaguita Recovery Lotion</div>
+              <p>A sophisticated evening lotion with a soft sampaguita-inspired profile made for late-night wind-down rituals.</p>
+              <div class="promo-note">Available at 15% off only between 11:00 PM and 4:00 AM to turn night recovery into a signature shopping moment.</div>
+              <div class="price-row">
+                <span class="old-price">&#8369;345</span>
+                <span class="new-price">&#8369;295</span>
+              </div>
+              <button class="add-to-cart" data-product="Zenith Bloom">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=900&q=80" alt="Halo Shield SPF 50 sunscreen mist">
+              <span class="badge">Commuter's Choice</span>
+            </div>
+            <div class="product-content">
+              <h4>Halo Shield</h4>
+              <div class="product-type">SPF 50 Sunscreen Mist</div>
+              <p>A lightweight invisible mist that protects against UV exposure without the sticky feel or white cast.</p>
+              <div class="promo-note">Every Halo Shield purchase includes a free branded waterproof pouch for your Beep card, keys, or daily commute essentials.</div>
+              <div class="price-row">
+                <span class="old-price">&#8369;510</span>
+                <span class="new-price">&#8369;450</span>
+              </div>
+              <button class="add-to-cart" data-product="Halo Shield">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80" alt="Lumina Dew brightening vitamin serum">
+              <span class="badge">IT Scholar Discount</span>
+            </div>
+            <div class="product-content">
+              <h4>Lumina Dew</h4>
+              <div class="product-type">Brightening Vitamin Serum</div>
+              <p>A Vitamin C and calamansi serum designed to deliver fresh radiance, dewiness, and a visibly brighter tone.</p>
+              <div class="promo-note">Users who submit a bug report or a high-quality prompt on the site receive a 25% discount code for Lumina Dew.</div>
+              <div class="price-row">
+                <span class="old-price">&#8369;650</span>
+                <span class="new-price">&#8369;580</span>
+              </div>
+              <button class="add-to-cart" data-product="Lumina Dew">Add to Cart</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-copy">
+            <span class="eyebrow">Contact</span>
+            <h3>Ready to launch or refine the brand experience?</h3>
+            <p>
+              Use this page as a landing concept for your product line, promo testing, or portfolio showcase.
+              It is set up to feel premium, modern, and built for local e-commerce storytelling.
+            </p>
+          </div>
+          <a class="button button-primary" href="mailto:hello@vanguardandbloom.com">hello@vanguardandbloom.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Vanguard &amp; Bloom. Wellness essentials with a modern local edge.</span>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="cartToast" role="status" aria-live="polite"></div>
+
+  <script>
+    const cartButtons = document.querySelectorAll(".add-to-cart");
+    const toast = document.getElementById("cartToast");
+    let toastTimer;
+
+    cartButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const productName = button.getAttribute("data-product");
+        const message = productName + " added to your cart.";
+
+        toast.textContent = message;
+        toast.classList.add("show");
+        alert(message);
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2200);
+      });
+    });
+  </script>
+</body>
+</html>
+```
+
+The current file is [index.html](C:/Users/Jhon%20Jhon%20Tulioc/Documents/Codex/2026-04-19-div-class-d-flex-justify-content/index.html).
